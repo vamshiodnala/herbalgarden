@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Virtual Herbal Garden – Explore the ancient wisdom of Ayurvedic medicinal plants in a modern digital experience." />
+  <meta name="theme-color" content="#1b3a2d" />
+  <title>Virtual Herbal Garden | Ancient Wisdom, Modern Discovery</title>
+  <link rel="stylesheet" href="css/style.css?v=3" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌿</text></svg>" />
+</head>
+<body>
+
+  <!-- ====== NAVBAR ====== -->
+  <header>
+    <nav class="navbar" id="navbar" aria-label="Main navigation">
+      <div class="container">
+        <div class="navbar-inner">
+          <a href="index.html" class="nav-logo" aria-label="Virtual Herbal Garden - Home">
+            <div class="nav-logo-icon" aria-hidden="true">🌿</div>
+            Herbal Garden
+          </a>
+          <div class="nav-links" role="menubar">
+            <a href="index.html" role="menuitem" class="active">Home</a>
+            <a href="plants.html" role="menuitem">Plants</a>
+            <a href="about.html" role="menuitem">About</a>
+            <a href="plants.html" role="menuitem" class="nav-cta">Explore Garden</a>
+          </div>
+          <button class="hamburger" id="hamburger" aria-label="Open mobile menu" aria-expanded="false" aria-controls="mobileMenu">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Mobile Menu -->
+  <nav class="mobile-menu" id="mobileMenu" aria-label="Mobile navigation">
+    <a href="index.html">Home</a>
+    <a href="plants.html">Plants Directory</a>
+    <a href="about.html">About</a>
+    <a href="plants.html">Explore the Garden →</a>
+  </nav>
+
+  <main>
+    <!-- ====== HERO SECTION ====== -->
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="hero-bg-pattern" aria-hidden="true"></div>
+      <div class="hero-grid-overlay" aria-hidden="true"></div>
+      
+      <div class="container">
+        <div class="hero-content">
+          <div class="hero-eyebrow" role="text">
+            <span aria-hidden="true">✦</span>
+            Ancient Ayurvedic Wisdom
+          </div>
+          <h1 id="hero-heading">
+            Discover the <em>Healing</em><br>
+            Power of Nature
+          </h1>
+          <p class="hero-desc">
+            Explore a curated digital garden of Ayurvedic medicinal plants—each one a 
+            chapter in humanity's oldest healing tradition. Discover, learn, and grow.
+          </p>
+          <div class="hero-actions">
+            <a href="plants.html" class="btn btn-primary">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/></svg>
+              Browse the Garden
+            </a>
+            <a href="about.html" class="btn btn-ghost">Learn More</a>
+          </div>
+          <div class="hero-stats" aria-label="Key statistics">
+            <div class="stat-item">
+              <div class="stat-number" data-count="10" data-suffix="+">10+</div>
+              <div class="stat-label">Medicinal Plants</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-number" data-count="5000" data-suffix="+">5000+</div>
+              <div class="stat-label">Years of Ayurveda</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-number" data-count="6" data-suffix="">6</div>
+              <div class="stat-label">Plant Categories</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hero Search -->
+      <div class="hero-search-wrapper">
+        <div class="container">
+          <div class="hero-search-box" role="search">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+            <input 
+              type="search" 
+              id="heroSearch" 
+              placeholder="Search for Tulsi, Neem, Ashwagandha…" 
+              aria-label="Search for medicinal plants"
+              autocomplete="off"
+            />
+            <button class="btn btn-primary" id="heroSearchBtn" aria-label="Submit search">
+              Search Plants
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====== AYURVEDA INTRO ====== -->
+    <section class="ayurveda-intro section" aria-labelledby="ayurveda-heading">
+      <div class="container">
+        <div class="intro-grid">
+          <div class="intro-visual" aria-hidden="true">
+            <div class="intro-image-frame">
+              <img src="https://picsum.photos/800/1000?nature" alt="Ayurvedic herbs and nature" style="width: 100%; height: 100%; object-fit: cover; opacity: 0.85;" />
+            </div>
+            <div class="intro-badge">
+              <span class="badge-number">5000</span>
+              <span class="badge-text">Years of Healing</span>
+            </div>
+          </div>
+          <div class="intro-content">
+            <span class="section-label">The Ancient Science</span>
+            <h2 id="ayurveda-heading">What is Ayurveda?</h2>
+            <p>
+              Ayurveda, meaning <em>"science of life"</em> in Sanskrit, is one of the world's oldest 
+              holistic healing systems developed in India more than 5,000 years ago. It emphasizes 
+              the natural balance between body, mind, and spirit.
+            </p>
+            <p>
+              Central to Ayurvedic healing is the use of medicinal plants and herbs — each selected 
+              for specific therapeutic properties, tastes (rasas), and energies (virya) that interact 
+              with the body's three fundamental doshas: Vata, Pitta, and Kapha.
+            </p>
+            <div class="intro-pillars" role="list" aria-label="Three pillars of Ayurveda">
+              <div class="pillar-card reveal" role="listitem">
+                <div class="pillar-icon" aria-hidden="true">🌬️</div>
+                <h4>Vata</h4>
+                <p>Air & Space — governs movement, breathing, and nerve impulses</p>
+              </div>
+              <div class="pillar-card reveal delay-1" role="listitem">
+                <div class="pillar-icon" aria-hidden="true">🔥</div>
+                <h4>Pitta</h4>
+                <p>Fire & Water — controls digestion, metabolism, and intelligence</p>
+              </div>
+              <div class="pillar-card reveal delay-2" role="listitem">
+                <div class="pillar-icon" aria-hidden="true">🌊</div>
+                <h4>Kapha</h4>
+                <p>Earth & Water — maintains structure, immunity, and lubrication</p>
+              </div>
+              <div class="pillar-card reveal delay-3" role="listitem">
+                <div class="pillar-icon" aria-hidden="true">⚖️</div>
+                <h4>Tridosha Balance</h4>
+                <p>Health exists when all three doshas are in perfect harmony</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====== FEATURED PLANTS ====== -->
+    <section class="featured-plants section" aria-labelledby="featured-heading">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-header-text">
+            <span class="section-label">Our Collection</span>
+            <h2 id="featured-heading">Featured Medicinal Plants</h2>
+            <p>A curated selection from our garden of traditional Ayurvedic herbs</p>
+          </div>
+          <a href="plants.html" class="btn btn-outline" aria-label="View all medicinal plants">
+            View All Plants
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </a>
+        </div>
+        <div class="plants-grid" id="featuredGrid" aria-label="Featured plants collection" aria-live="polite">
+          <!-- Populated by JS -->
+          <div class="skeleton" aria-hidden="true"></div>
+          <div class="skeleton" aria-hidden="true"></div>
+          <div class="skeleton" aria-hidden="true"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====== CATEGORIES BANNER ====== -->
+    <section class="section" style="background: var(--green-900);" aria-labelledby="categories-heading">
+      <div class="container text-center">
+        <span class="section-label" style="color: var(--green-300);">Explore By</span>
+        <h2 id="categories-heading" style="color: var(--white); margin-bottom: 0.5rem;">Plant Categories</h2>
+        <p style="color: rgba(255,255,255,0.6); margin-bottom: 3rem; max-width: 500px; margin-left: auto; margin-right: auto;">
+          Every plant in our garden is carefully categorized by its primary healing benefit
+        </p>
+        <div style="display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center;" role="list" aria-label="Plant categories">
+          <a href="plants.html?cat=Immunity" class="btn btn-ghost reveal" role="listitem">🛡️ Immunity</a>
+          <a href="plants.html?cat=Skin+Care" class="btn btn-ghost reveal delay-1" role="listitem">✨ Skin Care</a>
+          <a href="plants.html?cat=Stress+Relief" class="btn btn-ghost reveal delay-2" role="listitem">🧘 Stress Relief</a>
+          <a href="plants.html?cat=Brain+Health" class="btn btn-ghost reveal delay-3" role="listitem">🧠 Brain Health</a>
+          <a href="plants.html?cat=Digestive" class="btn btn-ghost reveal delay-4" role="listitem">🌿 Digestive</a>
+          <a href="plants.html?cat=Anti-Inflammatory" class="btn btn-ghost reveal" role="listitem">💛 Anti-Inflammatory</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====== BENEFITS SECTION ====== -->
+    <section class="section" aria-labelledby="benefits-heading">
+      <div class="container">
+        <div class="text-center" style="max-width: 600px; margin: 0 auto 4rem;">
+          <span class="section-label">Why It Matters</span>
+          <h2 id="benefits-heading">Nature's Pharmacy<br>at Your Fingertips</h2>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 1.5rem;" role="list" aria-label="Key benefits">
+          <article class="value-card reveal" role="listitem">
+            <div class="value-icon" aria-hidden="true">📚</div>
+            <h4>Evidence-Based Knowledge</h4>
+            <p>Each plant profile is documented with scientifically validated medicinal uses and traditional wisdom</p>
+          </article>
+          <article class="value-card reveal delay-1" role="listitem">
+            <div class="value-icon" aria-hidden="true">🔍</div>
+            <h4>Easy to Explore</h4>
+            <p>Search and filter our entire collection by name, category, or medicinal benefit in seconds</p>
+          </article>
+          <article class="value-card reveal delay-2" role="listitem">
+            <div class="value-icon" aria-hidden="true">🌱</div>
+            <h4>Grow Your Own</h4>
+            <p>Detailed cultivation guides help you grow healing herbs in your home garden</p>
+          </article>
+          <article class="value-card reveal delay-3" role="listitem">
+            <div class="value-icon" aria-hidden="true">♾️</div>
+            <h4>Living Heritage</h4>
+            <p>Preserving 5,000 years of Ayurvedic knowledge for future generations</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====== CTA SECTION ====== -->
+    <section style="background: var(--cream); padding: clamp(3rem, 6vw, 6rem) 0;" aria-labelledby="cta-heading">
+      <div class="container text-center">
+        <span class="section-label">Begin Your Journey</span>
+        <h2 id="cta-heading" style="margin-bottom: 1rem;">Ready to Explore the Garden?</h2>
+        <p style="color: var(--text-light); max-width: 500px; margin: 0 auto 2.5rem;">
+          Dive into our complete collection of Ayurvedic medicinal plants and discover 
+          nature's ancient pharmacy
+        </p>
+        <a href="plants.html" class="btn btn-primary" style="font-size: 1rem; padding: 16px 40px;">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/></svg>
+          Enter the Herbal Garden
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- ====== FOOTER ====== -->
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="footer-logo">
+            <span aria-hidden="true">🌿</span>
+            Virtual Herbal Garden
+          </div>
+          <p>Bridging ancient Ayurvedic wisdom with modern digital learning. Explore, discover, and cultivate a deeper connection with nature's healing plants.</p>
+          <div class="social-links" aria-label="Social media links">
+            <a href="#" class="social-link" aria-label="Follow us on Instagram">📸</a>
+            <a href="#" class="social-link" aria-label="Follow us on Twitter">🐦</a>
+            <a href="#" class="social-link" aria-label="Follow us on YouTube">▶️</a>
+          </div>
+        </div>
+        <nav class="footer-col" aria-label="Explore navigation">
+          <h5>Explore</h5>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="plants.html">Plants Directory</a></li>
+            <li><a href="about.html">About Ayurveda</a></li>
+            <li><a href="plants.html">All Categories</a></li>
+          </ul>
+        </nav>
+        <nav class="footer-col" aria-label="Plant categories navigation">
+          <h5>Categories</h5>
+          <ul>
+            <li><a href="plants.html">Immunity Herbs</a></li>
+            <li><a href="plants.html">Skin Care</a></li>
+            <li><a href="plants.html">Brain Health</a></li>
+            <li><a href="plants.html">Digestive Herbs</a></li>
+          </ul>
+        </nav>
+        <nav class="footer-col" aria-label="Popular plants navigation">
+          <h5>Popular Plants</h5>
+          <ul>
+            <li><a href="plant-details.html?id=1">Tulsi</a></li>
+            <li><a href="plant-details.html?id=4">Ashwagandha</a></li>
+            <li><a href="plant-details.html?id=5">Turmeric</a></li>
+            <li><a href="plant-details.html?id=6">Brahmi</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2024 Virtual Herbal Garden. Made with 🌿 for Ayurveda enthusiasts everywhere.</p>
+        <div class="footer-bottom-links">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Disclaimer</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="js/firebase-app.js"></script>
+  <script src="js/script.js?v=3"></script>
+</body>
+</html>

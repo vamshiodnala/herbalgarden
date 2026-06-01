@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard | Virtual Herbal Garden</title>
+  <link rel="stylesheet" href="css/style.css?v=3" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌿</text></svg>" />
+  <style>
+    .admin-container {
+      padding-top: 120px;
+      min-height: calc(100vh - 300px);
+    }
+    .admin-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 2rem;
+    }
+    
+    .admin-locked {
+      text-align: center;
+      padding: 4rem 2rem;
+      background: var(--green-50);
+      border-radius: var(--radius-lg);
+    }
+    
+    .admin-panel {
+      display: none;
+    }
+    
+    .admin-controls {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 2rem;
+      background: var(--green-50);
+      padding: 1.5rem;
+      border-radius: var(--radius-lg);
+    }
+    .admin-controls input {
+      flex: 1;
+    }
+    
+    .plant-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: white;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+    }
+    .plant-table th, .plant-table td {
+      padding: 1rem;
+      text-align: left;
+      border-bottom: 1px solid var(--green-50);
+    }
+    .plant-table th {
+      background: var(--green-900);
+      color: white;
+    }
+    .plant-table tr:hover {
+      background: var(--green-50);
+    }
+    
+    .actions-cell {
+      display: flex;
+      gap: 0.5rem;
+    }
+    .btn-sm {
+      padding: 4px 8px;
+      font-size: 0.8rem;
+    }
+    
+    /* Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0,0,0,0.5);
+      z-index: 2000;
+      align-items: center;
+      justify-content: center;
+    }
+    .modal.show {
+      display: flex;
+    }
+    .modal-content {
+      background: white;
+      padding: 2rem;
+      border-radius: var(--radius-lg);
+      width: 100%;
+      max-width: 600px;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.5rem;
+    }
+    .form-group {
+      margin-bottom: 1rem;
+    }
+    .form-group label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: 500;
+      color: var(--green-900);
+    }
+    .form-group input, .form-group textarea {
+      width: 100%;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <nav class="navbar" id="navbar">
+      <div class="container">
+        <div class="navbar-inner">
+          <a href="index.html" class="nav-logo">
+            <div class="nav-logo-icon">🌿</div>
+            Admin Dashboard
+          </a>
+          <div class="nav-links">
+            <a href="index.html">Back to Site</a>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container admin-container">
+    
+    <div id="admin-locked" class="admin-locked">
+      <h2>Restricted Area</h2>
+      <p>You must be logged in as an administrator to access this page.</p>
+      <a href="account.html" class="btn btn-primary" style="justify-content:center; margin-top:1rem; display:inline-flex;">Admin Login</a>
+    </div>
+
+    <div id="admin-panel" class="admin-panel">
+      <div class="admin-header">
+        <h1>Plant Database Management</h1>
+      </div>
+      
+      <!-- Stats Dashboard -->
+      <div class="admin-stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon">🌿</div>
+          <div class="stat-info">
+            <h3 id="stat-total">0</h3>
+            <p>Total Plants</p>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">✨</div>
+          <div class="stat-info">
+            <h3 id="stat-custom">0</h3>
+            <p>Custom Edits</p>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">📸</div>
+          <div class="stat-info">
+            <h3 id="stat-images">0</h3>
+            <p>Total Images</p>
+          </div>
+        </div>
+      </div>
+
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1.5rem; flex-wrap:wrap; gap:1rem; background:white; padding:1rem; border-radius:var(--radius-lg); box-shadow:0 4px 6px rgba(0,0,0,0.02); border:1px solid var(--green-50);">
+        <div style="position:relative; flex:1; max-width:400px;">
+          <span style="position:absolute; left:12px; top:50%; transform:translateY(-50%); color:var(--green-500);">🔍</span>
+          <input type="text" id="admin-search" class="auth-input" placeholder="Search plants by ID, Name, Botanical Name..." style="padding-left:2.5rem; width:100%; box-sizing:border-box;" oninput="window.searchAdminPlants()" />
+        </div>
+        <button class="btn btn-primary" onclick="window.openEditorModal()">+ Add New Plant</button>
+      </div>
+
+      <div class="admin-table-container" style="overflow-x: auto;">
+        <table class="plant-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Name</th>
+              <th>Botanical Name</th>
+              <th>Category</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="admin-table-body">
+            <!-- Populated via JS -->
+          </tbody>
+        </table>
+      </div>
+      
+      <div style="text-align:center; margin-top:2rem;">
+        <button class="btn btn-outline" onclick="window.loadMoreAdminPlants()">Load More</button>
+      </div>
+    </div>
+  </main>
+
+  <!-- Redesigned Modern Modal Editor -->
+  <div id="editorModal" class="modal-modern-overlay">
+    <div class="modal-modern-content">
+      <div class="modal-modern-header">
+        <h2 id="modalTitle">Edit Plant</h2>
+        <button type="button" class="btn-close" onclick="window.closeEditorModal()">✕</button>
+      </div>
+      
+      <form id="plantForm" onsubmit="window.savePlant(event)">
+        <input type="hidden" id="plantId" />
+        
+        <div class="modal-grid">
+          
+          <!-- Column 1: Basic Info -->
+          <div class="modal-col">
+            <h3 class="section-title">Core Information</h3>
+            <div class="form-group">
+              <label>Common Name <span class="required">*</span></label>
+              <input type="text" id="plantName" class="auth-input" required placeholder="e.g. Holy Basil" />
+            </div>
+            
+            <div class="form-group">
+              <label>Botanical Name <span class="required">*</span></label>
+              <input type="text" id="plantBotanicalName" class="auth-input" required placeholder="e.g. Ocimum tenuiflorum" style="font-style: italic;" />
+            </div>
+            
+            <div class="form-group">
+              <label>Category <span class="required">*</span></label>
+              <input type="text" id="plantCategory" class="auth-input" required placeholder="e.g. Herb, Shrub, Tree" />
+            </div>
+
+            <div class="form-group">
+              <label>Tags (Comma separated)</label>
+              <input type="text" id="plantTags" class="auth-input" placeholder="Medicinal, Culinary, Sacred" />
+            </div>
+          </div>
+          
+          <!-- Column 2: Details & Media -->
+          <div class="modal-col">
+            <h3 class="section-title">Details & Media</h3>
+            <div class="form-group">
+              <label>Description</label>
+              <textarea id="plantDescription" class="auth-input" rows="5" placeholder="Briefly describe the plant and its origins..."></textarea>
+            </div>
+            
+            <div class="form-group">
+              <label>Medicinal Uses (Comma separated)</label>
+              <textarea id="plantUses" class="auth-input" rows="4" placeholder="Fever, Cough, Digestion..."></textarea>
+            </div>
+          </div>
+          
+        </div>
+        
+        <!-- Full Width Elements -->
+        <div class="form-group" style="margin-top: 1.5rem;">
+          <h3 class="section-title">Images</h3>
+          <label>Image URLs (Comma separated)</label>
+          <textarea id="plantImages" class="auth-input" rows="3" placeholder="https://example.com/image1.jpg, https://example.com/image2.jpg" style="width:100%; box-sizing:border-box;"></textarea>
+        </div>
+
+        <div class="modal-modern-footer">
+          <button type="button" class="btn btn-outline" style="min-width: 100px;" onclick="window.closeEditorModal()">Cancel</button>
+          <button type="submit" class="btn btn-primary" style="min-width: 150px;">Save Changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script type="module" src="js/firebase-app.js"></script>
+  <script src="js/script.js?v=3"></script>
+  <script type="module" src="js/admin.js"></script>
+</body>
+</html>

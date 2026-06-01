@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Detailed information about Ayurvedic medicinal plants including uses, habitat, and cultivation." />
+  <meta name="theme-color" content="#1b3a2d" />
+  <title>Plant Details | Virtual Herbal Garden</title>
+  <link rel="stylesheet" href="css/style.css?v=3" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌿</text></svg>" />
+</head>
+<body>
+
+  <!-- ====== NAVBAR ====== -->
+  <header>
+    <nav class="navbar scrolled" id="navbar" aria-label="Main navigation">
+      <div class="container">
+        <div class="navbar-inner">
+          <a href="index.html" class="nav-logo" aria-label="Virtual Herbal Garden - Home">
+            <div class="nav-logo-icon" aria-hidden="true">🌿</div>
+            Herbal Garden
+          </a>
+          <div class="nav-links" role="menubar">
+            <a href="index.html" role="menuitem">Home</a>
+            <a href="plants.html" role="menuitem" class="active">Plants</a>
+            <a href="about.html" role="menuitem">About</a>
+            <a href="plants.html" role="menuitem" class="nav-cta">Explore Garden</a>
+          </div>
+          <button class="hamburger" id="hamburger" aria-label="Open mobile menu" aria-expanded="false" aria-controls="mobileMenu">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Mobile Menu -->
+  <nav class="mobile-menu" id="mobileMenu" aria-label="Mobile navigation">
+    <a href="index.html">Home</a>
+    <a href="plants.html">Plants Directory</a>
+    <a href="about.html">About</a>
+    <a href="plants.html">Explore the Garden →</a>
+  </nav>
+
+  <main>
+    <!-- ====== PLANT DETAIL HERO ====== -->
+    <section class="plant-detail-hero" id="plantDetailHero" aria-label="Plant overview">
+      <!-- Populated by JS -->
+      <div class="container" style="padding-bottom: 0;">
+        <div style="display: flex; align-items: center; justify-content: center; min-height: 400px; padding: 2rem 0;">
+          <div style="text-align: center; color: rgba(255,255,255,0.5);">
+            <div style="font-size: 3rem; margin-bottom: 1rem;" aria-hidden="true">🌿</div>
+            <p>Loading plant details…</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====== PLANT DETAIL CONTENT ====== -->
+    <section class="plant-detail-content" id="plantDetailContent" aria-label="Detailed plant information">
+      <!-- Populated by JS -->
+    </section>
+
+    <!-- ====== RELATED PLANTS CTA ====== -->
+    <section style="background: var(--cream); padding: 4rem 0;" aria-labelledby="related-heading">
+      <div class="container text-center">
+        <span class="section-label">Explore More</span>
+        <h2 id="related-heading" style="margin-bottom: 0.5rem;">Discover More Plants</h2>
+        <p style="color: var(--text-light); margin-bottom: 2rem; max-width: 400px; margin-left: auto; margin-right: auto;">
+          Our garden contains many more medicinal plants waiting to be explored
+        </p>
+        <a href="plants.html" class="btn btn-primary">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/></svg>
+          Browse All Plants
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- ====== FOOTER ====== -->
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="footer-logo">
+            <span aria-hidden="true">🌿</span>
+            Virtual Herbal Garden
+          </div>
+          <p>Bridging ancient Ayurvedic wisdom with modern digital learning. Explore, discover, and cultivate a deeper connection with nature's healing plants.</p>
+          <div class="social-links" aria-label="Social media links">
+            <a href="#" class="social-link" aria-label="Follow us on Instagram">📸</a>
+            <a href="#" class="social-link" aria-label="Follow us on Twitter">🐦</a>
+            <a href="#" class="social-link" aria-label="Follow us on YouTube">▶️</a>
+          </div>
+        </div>
+        <nav class="footer-col" aria-label="Explore navigation">
+          <h5>Explore</h5>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="plants.html">Plants Directory</a></li>
+            <li><a href="about.html">About Ayurveda</a></li>
+          </ul>
+        </nav>
+        <nav class="footer-col" aria-label="Categories navigation">
+          <h5>Categories</h5>
+          <ul>
+            <li><a href="plants.html">Immunity Herbs</a></li>
+            <li><a href="plants.html">Skin Care</a></li>
+            <li><a href="plants.html">Brain Health</a></li>
+            <li><a href="plants.html">Digestive Herbs</a></li>
+          </ul>
+        </nav>
+        <nav class="footer-col" aria-label="Popular plants navigation">
+          <h5>Popular Plants</h5>
+          <ul>
+            <li><a href="plant-details.html?id=1">Tulsi</a></li>
+            <li><a href="plant-details.html?id=4">Ashwagandha</a></li>
+            <li><a href="plant-details.html?id=5">Turmeric</a></li>
+            <li><a href="plant-details.html?id=6">Brahmi</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2024 Virtual Herbal Garden. Made with 🌿 for Ayurveda enthusiasts everywhere.</p>
+        <div class="footer-bottom-links">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Disclaimer</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="js/firebase-app.js"></script>
+  <script src="js/script.js?v=3"></script>
+</body>
+</html>

@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Browse our complete directory of Ayurvedic medicinal plants. Filter by category and search by name." />
+  <meta name="theme-color" content="#1b3a2d" />
+  <title>Plants Directory | Virtual Herbal Garden</title>
+  <link rel="stylesheet" href="css/style.css?v=3" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌿</text></svg>" />
+</head>
+<body>
+
+  <!-- ====== NAVBAR ====== -->
+  <header>
+    <nav class="navbar scrolled" id="navbar" aria-label="Main navigation">
+      <div class="container">
+        <div class="navbar-inner">
+          <a href="index.html" class="nav-logo" aria-label="Virtual Herbal Garden - Home">
+            <div class="nav-logo-icon" aria-hidden="true">🌿</div>
+            Herbal Garden
+          </a>
+          <div class="nav-links" role="menubar">
+            <a href="index.html" role="menuitem">Home</a>
+            <a href="plants.html" role="menuitem" class="active">Plants</a>
+            <a href="about.html" role="menuitem">About</a>
+            <a href="plants.html" role="menuitem" class="nav-cta">Explore Garden</a>
+          </div>
+          <button class="hamburger" id="hamburger" aria-label="Open mobile menu" aria-expanded="false" aria-controls="mobileMenu">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Mobile Menu -->
+  <nav class="mobile-menu" id="mobileMenu" aria-label="Mobile navigation">
+    <a href="index.html">Home</a>
+    <a href="plants.html">Plants Directory</a>
+    <a href="about.html">About</a>
+    <a href="plants.html">Explore the Garden →</a>
+  </nav>
+
+  <main>
+    <!-- ====== PAGE HERO ====== -->
+    <section class="page-hero" aria-labelledby="directory-heading">
+      <div class="container">
+        <nav aria-label="Breadcrumb">
+          <ol class="breadcrumb" style="list-style:none;">
+            <li><a href="index.html">Home</a></li>
+            <li class="breadcrumb-sep" aria-hidden="true">›</li>
+            <li aria-current="page">Plants Directory</li>
+          </ol>
+        </nav>
+        <h1 id="directory-heading">Plants <em style="font-style:italic; color: var(--green-300);">Directory</em></h1>
+        <p>Explore our curated collection of Ayurvedic medicinal plants — each with detailed profiles, medicinal uses, and cultivation guides.</p>
+      </div>
+    </section>
+
+    <!-- ====== DIRECTORY CONTROLS ====== -->
+    <div class="directory-controls" role="search" aria-label="Search and filter plants">
+      <div class="container">
+        <div class="controls-inner">
+          <!-- Search -->
+          <div class="search-input-wrap">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+            <input
+              type="search"
+              id="searchInput"
+              placeholder="Search plants by name or benefit…"
+              aria-label="Search plants by name or benefit"
+              autocomplete="off"
+            />
+          </div>
+
+          <!-- Category Filters -->
+          <div class="filter-group" role="group" aria-label="Filter by category">
+            <span class="filter-label" id="filter-label">Filter:</span>
+            <button class="filter-btn active" data-category="All" aria-pressed="true" aria-describedby="filter-label">All</button>
+            <button class="filter-btn" data-category="Immunity" aria-pressed="false" aria-describedby="filter-label">Immunity</button>
+            <button class="filter-btn" data-category="Skin Care" aria-pressed="false" aria-describedby="filter-label">Skin Care</button>
+            <button class="filter-btn" data-category="Stress Relief" aria-pressed="false" aria-describedby="filter-label">Stress Relief</button>
+            <button class="filter-btn" data-category="Brain Health" aria-pressed="false" aria-describedby="filter-label">Brain Health</button>
+            <button class="filter-btn" data-category="Digestive" aria-pressed="false" aria-describedby="filter-label">Digestive</button>
+            <button class="filter-btn" data-category="Anti-Inflammatory" aria-pressed="false" aria-describedby="filter-label">Anti-Inflammatory</button>
+          </div>
+
+          <!-- Result Count -->
+          <span class="result-count" id="resultCount" aria-live="polite" aria-atomic="true"></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ====== PLANTS GRID ====== -->
+    <section class="section" aria-labelledby="plants-grid-heading">
+      <div class="container">
+        <h2 id="plants-grid-heading" class="sr-only">Medicinal Plants Collection</h2>
+        <div class="plants-grid" id="plantsGrid" aria-label="Plants collection" aria-live="polite" aria-atomic="false">
+          <!-- Skeleton loading state -->
+          <div class="skeleton" aria-hidden="true"></div>
+          <div class="skeleton" aria-hidden="true"></div>
+          <div class="skeleton" aria-hidden="true"></div>
+          <div class="skeleton" aria-hidden="true"></div>
+          <div class="skeleton" aria-hidden="true"></div>
+          <div class="skeleton" aria-hidden="true"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====== EDUCATIONAL NOTE ====== -->
+    <section style="background: var(--cream); padding: 3rem 0;" aria-labelledby="disclaimer-heading">
+      <div class="container">
+        <div style="max-width: 750px; margin: 0 auto; text-align: center;">
+          <div style="font-size: 2rem; margin-bottom: 1rem;" aria-hidden="true">⚕️</div>
+          <h3 id="disclaimer-heading" style="font-size: 1.1rem; color: var(--green-800); margin-bottom: 0.7rem; font-family: var(--font-body); font-weight: 600;">Educational Purpose Only</h3>
+          <p style="color: var(--text-light); font-size: 0.9rem; line-height: 1.7;">
+            The information provided in this Virtual Herbal Garden is for educational purposes only. 
+            Always consult a qualified Ayurvedic practitioner or healthcare professional before 
+            using any medicinal plants for treatment purposes.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ====== FOOTER ====== -->
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="footer-logo">
+            <span aria-hidden="true">🌿</span>
+            Virtual Herbal Garden
+          </div>
+          <p>Bridging ancient Ayurvedic wisdom with modern digital learning. Explore, discover, and cultivate a deeper connection with nature's healing plants.</p>
+          <div class="social-links" aria-label="Social media links">
+            <a href="#" class="social-link" aria-label="Follow us on Instagram">📸</a>
+            <a href="#" class="social-link" aria-label="Follow us on Twitter">🐦</a>
+            <a href="#" class="social-link" aria-label="Follow us on YouTube">▶️</a>
+          </div>
+        </div>
+        <nav class="footer-col" aria-label="Explore navigation">
+          <h5>Explore</h5>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="plants.html">Plants Directory</a></li>
+            <li><a href="about.html">About Ayurveda</a></li>
+          </ul>
+        </nav>
+        <nav class="footer-col" aria-label="Categories navigation">
+          <h5>Categories</h5>
+          <ul>
+            <li><a href="plants.html">Immunity Herbs</a></li>
+            <li><a href="plants.html">Skin Care</a></li>
+            <li><a href="plants.html">Brain Health</a></li>
+            <li><a href="plants.html">Digestive Herbs</a></li>
+          </ul>
+        </nav>
+        <nav class="footer-col" aria-label="Popular plants navigation">
+          <h5>Popular Plants</h5>
+          <ul>
+            <li><a href="plant-details.html?id=1">Tulsi</a></li>
+            <li><a href="plant-details.html?id=4">Ashwagandha</a></li>
+            <li><a href="plant-details.html?id=5">Turmeric</a></li>
+            <li><a href="plant-details.html?id=6">Brahmi</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2024 Virtual Herbal Garden. Made with 🌿 for Ayurveda enthusiasts everywhere.</p>
+        <div class="footer-bottom-links">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Disclaimer</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="js/firebase-app.js"></script>
+  <script src="js/script.js?v=3"></script>
+</body>
+</html>
