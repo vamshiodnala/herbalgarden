@@ -57,12 +57,12 @@ window.toggleBookmark = async function(event, plantId) {
   
   try {
     if (isCurrentlySaved) {
-      await window.fsUpdateDoc(userRef, { savedPlants: window.fsArrayRemove(plantId) });
+      await window.fsSetDoc(userRef, { savedPlants: window.fsArrayRemove(plantId) }, { merge: true });
       window.userSavedPlants = window.userSavedPlants.filter(id => id !== plantId);
       btn.innerHTML = '☆';
       showToast('Removed from saved plants', '🗑️');
     } else {
-      await window.fsUpdateDoc(userRef, { savedPlants: window.fsArrayUnion(plantId) });
+      await window.fsSetDoc(userRef, { savedPlants: window.fsArrayUnion(plantId) }, { merge: true });
       if(!window.userSavedPlants) window.userSavedPlants = [];
       window.userSavedPlants.push(plantId);
       btn.innerHTML = '★';
@@ -78,7 +78,7 @@ window.logSearchHistory = async function(query) {
   if (!window.currentUser || !query) return;
   try {
     const userRef = window.fsDoc(window.db, 'users', window.currentUser.uid);
-    await window.fsUpdateDoc(userRef, { searchHistory: window.fsArrayUnion(query) });
+    await window.fsSetDoc(userRef, { searchHistory: window.fsArrayUnion(query) }, { merge: true });
   } catch(e) {
     console.error("Search history error", e);
   }
@@ -556,3 +556,22 @@ function initPage() {
 
 // ---- Bootstrap ----
 document.addEventListener('DOMContentLoaded', initPage);
+
+// ---- Recent Searches Sync ----
+window.renderRecentSearches = function() {
+  if (!window.userSearchHistory || window.userSearchHistory.length === 0) return;
+  
+  // Get last 5 searches
+  const latest = [...window.userSearchHistory].reverse().slice(0, 5);
+  const tagsHtml = latest.map(q => `<a href="plants.html?q=${encodeURIComponent(q)}" class="recent-search-tag">${q}</a>`).join('');
+  
+  const heroContainer = document.getElementById('recent-searches-hero');
+  if (heroContainer) heroContainer.innerHTML = tagsHtml;
+  
+  const dirContainer = document.getElementById('recent-searches-dir');
+  if (dirContainer) dirContainer.innerHTML = tagsHtml;
+};
+
+document.addEventListener('authStateChanged', (e) => {
+  if (window.renderRecentSearches) window.renderRecentSearches();
+});

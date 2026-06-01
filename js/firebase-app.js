@@ -103,14 +103,18 @@ onAuthStateChanged(auth, async (user) => {
       const userDoc = await getDoc(doc(db, 'users', user.uid));
       if (userDoc.exists()) {
         window.userSavedPlants = userDoc.data().savedPlants || [];
+        window.userSearchHistory = userDoc.data().searchHistory || [];
       } else {
         window.userSavedPlants = [];
+        window.userSearchHistory = [];
       }
     } catch (e) {
       window.userSavedPlants = [];
+      window.userSearchHistory = [];
     }
   } else {
     window.userSavedPlants = [];
+    window.userSearchHistory = [];
   }
   
   // Update Navbar UI dynamically
